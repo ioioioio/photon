@@ -39,6 +39,7 @@ public class TestServer {
                 .basePath(mainDirectory)
                 .clusterName(clusterName)
                 .numOfNode(1)
+                .pluginTypes(Server.PHONETIC_PLUGIN)
                 .baseHttpPort(9200));
 
         // wait for yellow status
