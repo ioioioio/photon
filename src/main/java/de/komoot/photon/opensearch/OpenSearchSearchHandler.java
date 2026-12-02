@@ -1,6 +1,7 @@
 package de.komoot.photon.opensearch;
 
 import de.komoot.photon.ConfigSynonyms;
+import de.komoot.photon.fork.PhoneticQuery;
 import de.komoot.photon.query.SimpleSearchRequest;
 import de.komoot.photon.searcher.PhotonResult;
 import de.komoot.photon.searcher.QueryReranker;
@@ -85,6 +86,9 @@ public class OpenSearchSearchHandler implements SearchHandler<SimpleSearchReques
 
     private Query buildQuery(SimpleSearchRequest request, boolean lenient) {
         final var query = new SearchQueryBuilder(request.getQuery(), lenient, request.getSuggestAddresses());
+        if (lenient) {
+            PhoneticQuery.extend(query, request.getQuery(), request.getTuning());
+        }
         query.addCountryCodeFilter(request.getCountryCodes());
         query.addOsmTagFilter(request.getOsmTagFilters());
         query.addLayerFilter(request.getLayerFilters());
