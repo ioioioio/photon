@@ -1,6 +1,7 @@
 package de.komoot.photon.query;
 
 import de.komoot.photon.analyzer.normalization.Normalizer;
+import de.komoot.photon.fork.SearchTuningFactory;
 import io.javalin.http.Context;
 import org.jspecify.annotations.NullMarked;
 
@@ -11,7 +12,8 @@ import java.util.stream.Stream;
 @NullMarked
 public class SimpleSearchRequestFactory extends SearchRequestFactoryBase implements RequestFactory<SimpleSearchRequest> {
     private static final Set<String> FREE_SEARCH_PARAMETERS =
-            Stream.concat(SEARCH_PARAMETERS.stream(), Stream.of("q", "countrycode"))
+            Stream.of(SEARCH_PARAMETERS, Set.of("q", "countrycode"), SearchTuningFactory.PARAMETERS)
+                    .flatMap(Set::stream)
                     .collect(Collectors.toSet());
 
     public SimpleSearchRequestFactory(Set<String> supportedLanguages, String defaultLanguage, int maxResults, boolean supportGeometries, Normalizer normalizer) {
@@ -24,6 +26,7 @@ public class SimpleSearchRequestFactory extends SearchRequestFactoryBase impleme
         final var request = new SimpleSearchRequest();
         completeSearchRequest(request, context);
         request.setCountryCodes(context.queryParamsAsClass("countrycode", String.class).get());
+        request.setTuning(SearchTuningFactory.create(context));
 
         var query = context.queryParamAsClass("q", String.class).getOrDefault("");
         if (query.isBlank()) {
