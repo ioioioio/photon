@@ -50,6 +50,8 @@ public class Server {
     final PhotonDocSerializer photonDocSerializer = new PhotonDocSerializer();
 
     private final OpenSearchTransport transport;
+    public static final String PHONETIC_PLUGIN = "org.opensearch.plugin.analysis.AnalysisPhoneticPlugin";
+
     @Nullable private OpenSearchRunner runner = null;
 
     public Server(PhotonDBConfig config, boolean create) throws IOException {
@@ -106,6 +108,7 @@ public class Server {
                 .basePath(dataDirectory.getAbsolutePath())
                 .clusterName(clusterName)
                 .numOfNode(1)
+                .pluginTypes(PHONETIC_PLUGIN)
         );
 
         runner.ensureYellow();
