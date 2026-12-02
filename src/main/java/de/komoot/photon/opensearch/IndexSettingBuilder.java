@@ -2,6 +2,7 @@ package de.komoot.photon.opensearch;
 
 import de.komoot.photon.ConfigSynonyms;
 import de.komoot.photon.UsageException;
+import de.komoot.photon.fork.PhoneticIndex;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.opensearch.client.opensearch.OpenSearchClient;
@@ -300,6 +301,8 @@ public class IndexSettingBuilder {
                         .preserveOriginal(true))
         ));
 
+
+        PhoneticIndex.addAnalyzers(settings, normalizationFilters);
 
         settings.analyzer("index_fullword", f -> f.custom(
                 buildClassificationAnalyser("fullword", normalizationFilters, List.of())));

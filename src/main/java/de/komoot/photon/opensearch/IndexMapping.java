@@ -1,5 +1,6 @@
 package de.komoot.photon.opensearch;
 
+import de.komoot.photon.fork.PhoneticIndex;
 import org.jspecify.annotations.NullMarked;
 import org.opensearch.client.opensearch.OpenSearchClient;
 import org.opensearch.client.opensearch._types.mapping.DynamicMapping;
@@ -108,6 +109,7 @@ public class IndexMapping {
                             .analyzer("index_name_prefix")
                             .searchAnalyzer("search_prefix")
                     ))
+                    .fields(PhoneticIndex.fields())
             ));
 
             mappings.properties(DocFields.COLLECTOR + ".parent", b -> b.text(p -> p
