@@ -1,3 +1,9 @@
+> [!IMPORTANT]
+> Fork of [komoot/photon](https://github.com/komoot/photon) that exposes search
+> settings as request parameters. Everything below is the original README.
+
+---
+
 # About photon
 
 [![Continuous Integration](https://github.com/komoot/photon/workflows/CI/badge.svg)](https://github.com/komoot/photon/actions)
