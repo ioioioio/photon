@@ -44,7 +44,7 @@ public class OpenSearchSearchHandler implements SearchHandler<SimpleSearchReques
         var results = sendQuery(buildQuery(request, false), extLimit);
 
         var total = results.hits().total();
-        if (total == null || total.value() == 0) {
+        if (total == null || total.value() < request.getTuning().minStrictResults()) {
             results = sendQuery(buildQuery(request, true), extLimit);
         }
 
