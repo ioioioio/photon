@@ -73,4 +73,19 @@ class SearchTuningApiTest extends ApiBaseTester {
     void testBadLenientIfStrictBelow(String url) {
         assertHttpResponseCode(url, 400);
     }
+
+    @ParameterizedTest
+    @CsvSource({"'', 1", "&lenient_keeps_strict_top=0, 1", "&lenient_keeps_strict_top=3, 1"})
+    void testLenientKeepsStrictTop(String parameter, int expected) throws Exception {
+        // Both queries find it, but it is listed once.
+        assertResults("/api?q=Fredericton&lenient_if_strict_below=2" + parameter, expected);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/api?q=Fredericton&lenient_keeps_strict_top=-1",
+                            "/api?q=Fredericton&lenient_keeps_strict_top=many",
+                            "/reverse?lat=45.9&lon=-66.6&lenient_keeps_strict_top=1"})
+    void testBadLenientKeepsStrictTop(String url) {
+        assertHttpResponseCode(url, 400);
+    }
 }

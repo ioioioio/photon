@@ -10,14 +10,14 @@ import java.util.Set;
 public class SearchTuningFactory {
     private static final String PHONETIC = "phonetic";
     private static final String LENIENT_IF_STRICT_BELOW = "lenient_if_strict_below";
+    private static final String LENIENT_KEEPS_STRICT_TOP = "lenient_keeps_strict_top";
 
-    public static final Set<String> PARAMETERS = Set.of(PHONETIC, LENIENT_IF_STRICT_BELOW);
+    public static final Set<String> PARAMETERS = Set.of(PHONETIC, LENIENT_IF_STRICT_BELOW, LENIENT_KEEPS_STRICT_TOP);
 
     private SearchTuningFactory() {}
 
     public static SearchTuning create(Context context) {
-        return new SearchTuning(phonetic(context), lenientIfStrictBelow(context),
-                SearchTuning.DEFAULT.lenientKeepsStrictTop());
+        return new SearchTuning(phonetic(context), lenientIfStrictBelow(context), lenientKeepsStrictTop(context));
     }
 
     private static PhoneticEncoding phonetic(Context context) {
@@ -32,5 +32,11 @@ public class SearchTuningFactory {
         return context.queryParamAsClass(LENIENT_IF_STRICT_BELOW, Integer.class)
                 .check(n -> n == null || n >= 0, "Must not be negative.")
                 .getOrDefault(SearchTuning.DEFAULT.lenientIfStrictBelow());
+    }
+
+    private static int lenientKeepsStrictTop(Context context) {
+        return context.queryParamAsClass(LENIENT_KEEPS_STRICT_TOP, Integer.class)
+                .check(n -> n == null || n >= 0, "Must not be negative.")
+                .getOrDefault(SearchTuning.DEFAULT.lenientKeepsStrictTop());
     }
 }
