@@ -16,7 +16,8 @@ public class SearchTuningFactory {
     private SearchTuningFactory() {}
 
     public static SearchTuning create(Context context) {
-        return new SearchTuning(phonetic(context), lenientIfStrictBelow(context));
+        return new SearchTuning(phonetic(context), lenientIfStrictBelow(context),
+                SearchTuning.DEFAULT.lenientKeepsStrictTop());
     }
 
     private static PhoneticEncoding phonetic(Context context) {

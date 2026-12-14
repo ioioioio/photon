@@ -1,6 +1,7 @@
 package de.komoot.photon.opensearch;
 
 import de.komoot.photon.ConfigSynonyms;
+import de.komoot.photon.fork.LenientKeepsStrictTop;
 import de.komoot.photon.fork.PhoneticQuery;
 import de.komoot.photon.query.SimpleSearchRequest;
 import de.komoot.photon.searcher.PhotonResult;
@@ -45,11 +46,18 @@ public class OpenSearchSearchHandler implements SearchHandler<SimpleSearchReques
 
         var total = results.hits().total();
         if (total == null || total.value() < request.getTuning().lenientIfStrictBelow()) {
-            results = sendQuery(buildQuery(request, true), extLimit);
+            var lenient = sendQuery(buildQuery(request, true), extLimit);
+            final int keep = request.getTuning().lenientKeepsStrictTop();
+            if (keep > 0) {
+                return LenientKeepsStrictTop.merge(results, lenient, keep, c -> rank(request, c));
+            }
+            results = lenient;
         }
 
-        var candidates = ResultScorer.makeHitList(results);
+        return rank(request, ResultScorer.makeHitList(results));
+    }
 
+    private List<OpenSearchResult> rank(SimpleSearchRequest request, List<OpenSearchResult> candidates) {
         for (var r : candidates) {
             r.adjustScoreByImportance(IMPORTANCE_FACTOR * request.getImportanceWeight());
         }

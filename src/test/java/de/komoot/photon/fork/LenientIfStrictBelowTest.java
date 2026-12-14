@@ -33,7 +33,8 @@ class LenientIfStrictBelowTest extends BaseTesterQuery {
     void testLenientIfStrictBelow(String query, int lenientIfStrictBelow, int expected) {
         final var request = new SimpleSearchRequest();
         request.setQuery(query);
-        request.setTuning(new SearchTuning(PhoneticEncoding.OFF, lenientIfStrictBelow));
+        request.setTuning(new SearchTuning(PhoneticEncoding.OFF, lenientIfStrictBelow,
+                SearchTuning.DEFAULT.lenientKeepsStrictTop()));
 
         assertThat(search(request)).hasSize(expected);
     }
