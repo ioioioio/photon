@@ -11,15 +11,17 @@ Fork commits are prefixed with `[fork]` to tell them apart with upstream ones.
 
 Defaults behave like upstream.
 
-| Parameter  | Values                                         | Default | Effect                                                                                         |
-|------------|------------------------------------------------|---------|------------------------------------------------------------------------------------------------|
-| `phonetic` | `off`, `soundex`, `double_metaphone`, `nysiis` | `off`   | The [lenient query](#strict-and-lenient-queries) also matches names that sound like the query. |
+| Parameter                 | Values                                         | Default | Effect                                                                                                          |
+|---------------------------|------------------------------------------------|---------|-----------------------------------------------------------------------------------------------------------------|
+| `phonetic`                | `off`, `soundex`, `double_metaphone`, `nysiis` | `off`   | The [lenient query](#strict-and-lenient-queries) also matches names that sound like the query.                  |
+| `lenient_if_strict_below` | `0` or more                                    | `1`     | Run the [lenient query](#strict-and-lenient-queries) when the strict one finds fewer places. `0` never runs it. |
 
 ## Strict and lenient queries
 
 photon searches in two steps. A strict query first requires every word to
-match exactly. If it finds nothing, a lenient query allows typos and a missing
-word.
+match exactly. If it finds fewer places than `lenient_if_strict_below` (by
+default, none), a lenient query runs instead. It allows typos and a missing
+word, and its results replace the strict ones.
 
 ## Optional: running on an external OpenSearch cluster
 

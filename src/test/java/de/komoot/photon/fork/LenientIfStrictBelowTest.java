@@ -12,7 +12,7 @@ import java.nio.file.Path;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class MinStrictResultsTest extends BaseTesterQuery {
+class LenientIfStrictBelowTest extends BaseTesterQuery {
 
     @BeforeEach
     void setup(@TempDir Path dataDirectory) throws IOException {
@@ -30,10 +30,10 @@ class MinStrictResultsTest extends BaseTesterQuery {
             "grand hotell, 0, 0",
             "grand hotell, 1, 2",
     })
-    void testMinStrictResults(String query, int minStrictResults, int expected) {
+    void testLenientIfStrictBelow(String query, int lenientIfStrictBelow, int expected) {
         final var request = new SimpleSearchRequest();
         request.setQuery(query);
-        request.setTuning(new SearchTuning(PhoneticEncoding.OFF, minStrictResults));
+        request.setTuning(new SearchTuning(PhoneticEncoding.OFF, lenientIfStrictBelow));
 
         assertThat(search(request)).hasSize(expected);
     }

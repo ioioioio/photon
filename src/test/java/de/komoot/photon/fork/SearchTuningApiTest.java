@@ -8,6 +8,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import java.nio.file.Path;
@@ -55,6 +56,21 @@ class SearchTuningApiTest extends ApiBaseTester {
     @ValueSource(strings = {"/api?q=Fredericton&phonetic=", "/api?q=Fredericton&phonetic=klingon",
                             "/reverse?lat=45.9&lon=-66.6&phonetic=soundex"})
     void testBadPhonetic(String url) {
+        assertHttpResponseCode(url, 400);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"'', 1", "&lenient_if_strict_below=1, 1", "&lenient_if_strict_below=0, 0"})
+    void testLenientIfStrictBelow(String parameter, int expected) throws Exception {
+        // Only the lenient query finds it.
+        assertResults("/api?q=fredderikktun&phonetic=soundex" + parameter, expected);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/api?q=Fredericton&lenient_if_strict_below=-1",
+                            "/api?q=Fredericton&lenient_if_strict_below=many",
+                            "/reverse?lat=45.9&lon=-66.6&lenient_if_strict_below=1"})
+    void testBadLenientIfStrictBelow(String url) {
         assertHttpResponseCode(url, 400);
     }
 }

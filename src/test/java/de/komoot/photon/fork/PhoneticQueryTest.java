@@ -36,7 +36,7 @@ class PhoneticQueryTest extends BaseTesterQuery {
                     .withFailMessage("'%s' unexpectedly found without phonetic matching.", query)
                     .isEmpty();
 
-            request.setTuning(new SearchTuning(encoding, SearchTuning.DEFAULT.minStrictResults()));
+            request.setTuning(new SearchTuning(encoding, SearchTuning.DEFAULT.lenientIfStrictBelow()));
             soft.assertThat(search(request))
                     .withFailMessage("'%s' not found with phonetic=%s.", query, encoding.key())
                     .hasSize(1);
